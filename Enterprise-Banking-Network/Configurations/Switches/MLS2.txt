@@ -1,0 +1,251 @@
+Current configuration : 4367 bytes
+!
+version 12.2(37)SE1
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname MLS2
+!
+!
+no profinet
+enable secret 5 $1$mERr$N.pkEe82tP9L.bzWukoVM.
+!
+!
+!
+!
+!
+ip routing
+!
+!
+!
+!
+username admin privilege 15 secret 5 $1$mERr$kku/hiJPh.4Yp8Xor/4kz1
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name banking.local
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree vlan 50,60,70,99 priority 24576
+spanning-tree vlan 10,20,30,40 priority 28672
+!
+!
+!
+!
+!
+!
+interface Loopback2
+ ip address 10.255.0.2 255.255.255.255
+!
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/1
+ description to-HQ-R2
+ no switchport
+ ip address 172.16.0.9 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode passive
+!
+interface FastEthernet0/3
+ spanning-tree guard root
+!
+interface FastEthernet0/4
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface FastEthernet0/5
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ spanning-tree guard root
+!
+interface FastEthernet0/6
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ channel-group 1 mode passive
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ shutdown
+!
+interface FastEthernet0/19
+ shutdown
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ shutdown
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 0050.0fb5.e001
+ ip address 10.10.10.3 255.255.255.0
+ ip helper-address 10.10.70.5
+ standby 10 ip 10.10.10.1
+ standby 10 preempt
+!
+interface Vlan20
+ mac-address 0050.0fb5.e002
+ ip address 10.10.20.3 255.255.255.0
+ ip helper-address 10.10.70.5
+ standby 20 ip 10.10.20.1
+ standby 20 preempt
+!
+interface Vlan30
+ mac-address 0050.0fb5.e003
+ ip address 10.10.30.3 255.255.255.0
+ ip helper-address 10.10.70.5
+ standby 30 ip 10.10.30.1
+ standby 30 preempt
+!
+interface Vlan40
+ mac-address 0050.0fb5.e004
+ ip address 10.10.40.3 255.255.255.0
+ ip helper-address 10.10.70.5
+ standby 40 ip 10.10.40.1
+ standby 40 preempt
+!
+interface Vlan50
+ mac-address 0050.0fb5.e005
+ ip address 10.10.50.3 255.255.255.0
+ ip helper-address 10.10.70.5
+ standby 50 ip 10.10.50.1
+ standby 50 priority 110
+ standby 50 preempt
+!
+interface Vlan60
+ mac-address 0050.0fb5.e006
+ ip address 10.10.60.3 255.255.255.0
+ ip helper-address 10.10.70.5
+ standby 60 ip 10.10.60.1
+ standby 60 priority 110
+ standby 60 preempt
+!
+interface Vlan70
+ mac-address 0050.0fb5.e007
+ ip address 10.10.70.3 255.255.255.0
+ standby 70 ip 10.10.70.1
+ standby 70 priority 110
+ standby 70 preempt
+!
+interface Vlan99
+ mac-address 0050.0fb5.e008
+ ip address 10.10.99.3 255.255.255.0
+ ip helper-address 10.10.70.5
+ standby 99 ip 10.10.99.1
+ standby 99 priority 110
+ standby 99 preempt
+!
+router ospf 1
+ log-adjacency-changes
+ network 10.255.0.2 0.0.0.0 area 0
+ network 172.16.0.8 0.0.0.3 area 0
+ network 10.10.10.0 0.0.0.255 area 0
+ network 10.10.20.0 0.0.0.255 area 0
+ network 10.10.30.0 0.0.0.255 area 0
+ network 10.10.40.0 0.0.0.255 area 0
+ network 10.10.50.0 0.0.0.255 area 0
+ network 10.10.60.0 0.0.0.255 area 0
+ network 10.10.70.0 0.0.0.255 area 0
+ network 10.10.99.0 0.0.0.255 area 0
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 172.16.0.10 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended GUEST-IN
+ permit udp any eq bootpc any eq bootps
+ permit udp 10.10.60.0 0.0.0.255 any eq domain
+ permit tcp 10.10.60.0 0.0.0.255 any eq domain
+ deny ip 10.10.60.0 0.0.0.255 10.0.0.0 0.255.255.255
+ permit ip 10.10.60.0 0.0.0.255 any
+!
+!
+!
+!
+!
+!
+logging 10.10.70.8
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+!
+!
+ntp server 10.10.70.7
+!
+end

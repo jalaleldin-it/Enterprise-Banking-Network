@@ -1,0 +1,199 @@
+Current configuration : 3794 bytes
+!
+version 15.0
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname SW-MNG-HR-CS
+!
+enable secret 5 $1$mERr$Efy5W2QURBkp0DSPs5Cl.1
+!
+!
+!
+ip ssh version 2
+ip domain-name banking.local
+!
+username admin secret 5 $1$mERr$kku/hiJPh.4Yp8Xor/4kz1
+!
+!
+ip dhcp snooping vlan 10,40,50
+ip dhcp snooping
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ ip dhcp snooping trust
+!
+interface FastEthernet0/2
+ ip dhcp snooping trust
+!
+interface FastEthernet0/3
+ description MNG-devices
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation protect 
+ switchport port-security mac-address sticky 00D0.5848.3A96
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ description MNG-devices
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/5
+ description MNG-devices
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/6
+ description MNG-devices
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/7
+ description MNG-devices
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/8
+ description MNG-devices
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/9
+ description MNG-devices
+ switchport access vlan 10
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/10
+ switchport access vlan 40
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation protect 
+ switchport port-security mac-address sticky 0001.9796.BA06
+ spanning-tree portfast
+!
+interface FastEthernet0/11
+ switchport access vlan 40
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/12
+ switchport access vlan 40
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/13
+ switchport access vlan 40
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/14
+ switchport access vlan 40
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/15
+ switchport access vlan 40
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/16
+ switchport access vlan 40
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/17
+ switchport access vlan 40
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ description CS-Devices
+ switchport access vlan 50
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation protect 
+ switchport port-security mac-address sticky 0030.A327.1A99
+ spanning-tree portfast
+!
+interface FastEthernet0/19
+ description CS-Devices
+ switchport access vlan 50
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ description CS-Devices
+ switchport access vlan 50
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ description CS-Devices
+ switchport access vlan 50
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ description CS-Devices
+ switchport access vlan 50
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ description CS-Devices
+ switchport access vlan 50
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ description CS-Devices
+ switchport access vlan 50
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ description Management-ip
+ ip address 10.10.99.7 255.255.255.0
+!
+ip default-gateway 10.10.99.1
+!
+no logging trap
+logging 10.10.70.8
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login
+!
+!
+!
+ntp server 10.10.70.7
+!
+end
