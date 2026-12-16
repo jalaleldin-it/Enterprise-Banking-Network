@@ -47,4 +47,4 @@ WHERE TO START
                 (includes known gaps and fixes)
 
 
-(c) 2026 Jalaleldin Fadlelmoula Ibrahim Fadalelmoula
+(c) 2026 Jalaleldin Fadlelmoula Ibrahim Fadlelmoula
